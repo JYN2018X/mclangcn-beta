@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version_name:
-        description: '请输入版本号'
+        description: '请输入版本号：'
         required: true
         type: string
 
@@ -20,8 +20,8 @@ jobs:
         
       - name: Pack Translation Files
         run: |
-          zip -r Bedrock.Translation.Patch.zip ./* -x ".github/*"
-          cp Bedrock.Translation.Patch.zip Bedrock.Translation.Patch.mcpack
+          zip -r Bedrock.Translation.Patch.${{ inputs.version_name }}.zip ./* -x ".github/*"
+          cp Bedrock.Translation.Patch.${{ inputs.version_name }}.zip Bedrock.Translation.Patch.${{ inputs.version_name }}.mcpack
           
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -39,8 +39,8 @@ jobs:
             注：Beta/Preview版本的译文可能无法代表最终版本的质量。
           
           files: |
-            Bedrock.Translation.Patch.mcpack
-            Bedrock.Translation.Patch.zip
+            Bedrock.Translation.Patch.${{ inputs.version_name }}.mcpack
+            Bedrock.Translation.Patch.${{ inputs.version_name }}.zip
             
           draft: false
           prerelease: false
